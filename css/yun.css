@@ -1,0 +1,1585 @@
+    body{
+        margin:0;
+        padding:0;
+
+
+        background-color: #ffffff;
+        color:#000000;
+        font-family: "Black And White Picture", system-ui;
+        font-size: 14px;
+        overflow-x:hidden;
+        }
+
+
+
+
+
+
+
+
+    /* MAIN LAYOUT */
+
+
+    .bigbox{
+        width:100%;
+        min-height:100vh;
+
+
+        display:flex;
+    }
+
+
+
+
+    /* LEFT */
+
+
+    .left{
+    width:50%;
+    background-color: rgb(249, 255, 134);
+
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+
+    padding:100px 60px;
+
+
+    box-sizing:border-box;
+    }
+
+
+
+
+
+    /* RIGHT */
+
+
+    .right{
+    width:50%;
+
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+
+    padding:30px;
+
+
+    box-sizing:border-box;
+    }
+
+
+
+
+    /* IMAGE */
+
+
+    .bigimg img{
+    width:100%;
+    max-width:700px;
+
+
+    display:block;
+    }
+
+
+
+
+    /* TEXT AREA */
+
+    .phrase{
+    width:100%;
+    max-width:700px;
+    }
+
+
+
+
+    /* HELLO */
+
+
+    .phrase h1{
+    margin:0;
+
+
+    font-family:'Press Start 2P', cursive;
+
+
+    font-size:110px;
+    line-height:0.9;
+
+
+    margin-bottom:40px;
+    }
+
+
+
+
+    /* NAME */
+
+
+    .phrase h2{
+    margin:0;
+
+
+    font-family:'Press Start 2P', cursive;
+
+
+    font-size:56px;
+    line-height:1.2;
+    margin-bottom:70px;
+    }
+
+
+
+
+    /* BODY TEXT */
+
+
+    .phrase p{
+    margin:0;
+
+
+    font-family:"Black And White Picture", system-ui;
+
+
+    font-size:2em;
+    line-height:1.8;
+
+
+    word-break:keep-all;
+    }
+
+    /* FLOAT ANIMATION */
+
+
+    @keyframes floatSide{
+
+
+    0%{
+        transform:translateX(-50%) translateY(0px);
+    }
+
+
+    50%{
+        transform:translateX(-50%) translateY(3px);
+    }
+
+
+    100%{
+        transform:translateX(-50%) translateY(0px);
+    }
+    }
+    /* MOBILE */
+
+
+    @media screen and (max-width:1200px){
+
+
+    .bigbox{
+        flex-direction:column;
+    }
+
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+
+    .phrase h1{
+        font-size:72px;
+    }
+
+
+    .phrase h2{
+            font-size:38px;
+    }
+
+
+    .phrase p{
+        font-size:22px;
+    }
+
+
+    }
+
+
+    .block2 {
+    background-color: green;
+    }
+
+    /* RESET2 */
+
+    body{
+        margin:0;
+        padding:0;
+        background:#ffffff;
+        font-family: "Black And Wite Picture", system-ui;
+        font-size: 14px;
+        color:#000000;
+        overflow-x:hidden;
+    }
+
+    /* ==========================================
+    배경화면 파란색 변경 및 스타일 보정 (추가 코드)
+    ========================================== */
+
+    body {
+        /* 기존 그라데이션 패턴을 지우고 감성적인 파란색으로 변경 */
+        background: #ffffff !important; 
+        
+        /* 글자색이 검은색이면 파란 배경에서 안 보이기 때문에 흰색 계열로 변경 */
+        color: #ffffff !important; 
+    }
+
+    /* 메인 영역 및 각 섹션의 배경 투명도와 글자색 보정 */
+    main {
+        background: transparent !important;
+    }
+
+    section.retro {
+        /* 섹션 내부 카드가 너무 하얗게 튀지 않도록 반투명한 흰색 처리 */
+        background: rgba(255, 255, 255, 0.85) !important;
+        backdrop-filter: blur(8px);
+        color: #222222 !important; /* 섹션 안의 텍스트는 읽기 편하게 어두운색 유지 */
+    }
+
+    /* 타이틀 '꿇어' 부분 글자색 보정 (파란 배경에서 잘 보이도록) */
+    .title h1 {
+        color: #ffffff !important;
+        text-shadow: 3px 3px 0px #000000;
+    }
+
+    /* 텍스트 박스 안의 글자색 보정 */
+    .text-box h1, .text-box p, .bottom-text h1, .bottom-text p {
+        color: #222222 !important;
+    }
+    /* NAVIGATION */
+
+    /* 네비게이션 전체 */
+
+    .floating-nav{
+        position:fixed;
+
+        top:24px;
+        left:50%;
+
+        transform:translateX(-50%);
+
+        display:flex;
+        align-items:center;
+        justify-content:center;
+
+        gap:22px;
+
+        padding:20px 38px;
+
+        background:#ffffffcc;
+
+        backdrop-filter:blur(10px);
+
+        border:3px solid #000;
+
+        border-radius:999px;
+
+        z-index:9999;
+
+        transition:0.3s;
+
+        box-shadow:
+        0 8px 20px rgba(0,0,0,0.2);
+
+        overflow:visible;
+    }
+
+    /* 버튼 가까워지면 전체 네비 튀기 */
+
+    .floating-nav:hover{
+
+        animation:navBounce 0.5s ease;
+
+        box-shadow:
+        0 0 20px #ff00cc,
+        0 0 40px #00ffff,
+        0 0 70px #ffee00;
+
+    }
+
+    /* 반짝이 효과 */
+
+    .floating-nav::before,
+    .floating-nav::after{
+
+        content:"✨";
+
+        position:absolute;
+
+        font-size:30px;
+
+        opacity:0;
+
+        pointer-events:none;
+    }
+
+    /* 왼쪽 반짝 */
+
+    .floating-nav:hover::before{
+
+        left:-30px;
+        top:-20px;
+
+        opacity:1;
+
+        animation:sparkleLeft 0.8s infinite;
+    }
+
+    /* 오른쪽 반짝 */
+
+    .floating-nav:hover::after{
+
+        right:-30px;
+        bottom:-20px;
+
+        opacity:1;
+
+        animation:sparkleRight 0.8s infinite;
+    }
+
+    /* 링크 */
+
+    .floating-nav a{
+        text-decoration:none;
+    }
+
+    /* 글자 */
+
+    .floating-nav h3{
+
+        font-size:24px;
+
+        color:#222;
+
+        transition:0.2s;
+
+        cursor:pointer;
+
+        display:inline-block;
+    }
+
+    /* 각각 호버 */
+
+    .floating-nav a:hover h3{
+
+        animation:
+        rainbowCrazy 0.12s infinite,
+        jumpCrazy 0.35s infinite;
+    }
+
+    /* 네비 전체 튀기 */
+
+    @keyframes navBounce{
+
+        0%{
+            transform:translateX(-50%) translateY(0px) scale(1);
+        }
+
+        30%{
+            transform:translateX(-50%) translateY(-18px) scale(1.08);
+        }
+
+        60%{
+            transform:translateX(-50%) translateY(6px) scale(0.96);
+        }
+
+        100%{
+            transform:translateX(-50%) translateY(0px) scale(1);
+        }
+    }
+
+    /* 반짝 왼쪽 */
+
+    @keyframes sparkleLeft{
+
+        0%{
+            transform:translateY(0px) rotate(0deg) scale(1);
+            opacity:0;
+        }
+
+        50%{
+            transform:translateY(-12px) rotate(20deg) scale(1.5);
+            opacity:1;
+        }
+
+        100%{
+            transform:translateY(-24px) rotate(-20deg) scale(0.8);
+            opacity:0;
+        }
+    }
+
+    /* 반짝 오른쪽 */
+
+    @keyframes sparkleRight{
+
+        0%{
+            transform:translateY(0px) rotate(0deg) scale(1);
+            opacity:0;
+        }
+
+        50%{
+            transform:translateY(12px) rotate(-20deg) scale(1.5);
+            opacity:1;
+        }
+
+        100%{
+            transform:translateY(24px) rotate(20deg) scale(0.8);
+            opacity:0;
+        }
+    }
+
+    /* 무지개 효과 */
+
+    @keyframes rainbowCrazy{
+
+        0%{
+            color:#ff0000;
+            text-shadow:
+            0 0 10px #ff0000,
+            0 0 20px #ff0000,
+            0 0 40px #ff0000;
+        }
+
+        16%{
+            color:#ff8800;
+        }
+
+        32%{
+            color:#ffee00;
+        }
+
+        48%{
+            color:#00ff88;
+        }
+
+        64%{
+            color:#0088ff;
+        }
+
+        80%{
+            color:#7a00ff;
+        }
+
+        100%{
+            color:#ff00cc;
+        }
+    }
+
+    /* 글자 통통 튀기 */
+
+    @keyframes jumpCrazy{
+
+        0%{
+            transform:
+            translateY(0px)
+            scale(1)
+            rotate(0deg);
+        }
+
+        20%{
+            transform:
+            translateY(-18px)
+            scale(1.2)
+            rotate(-8deg);
+        }
+
+        40%{
+            transform:
+            translateY(8px)
+            scale(0.9)
+            rotate(8deg);
+        }
+
+        60%{
+            transform:
+            translateY(-14px)
+            scale(1.15)
+            rotate(-6deg);
+        }
+
+        80%{
+            transform:
+            translateY(5px)
+            scale(0.95)
+            rotate(6deg);
+        }
+
+        100%{
+            transform:
+            translateY(0px)
+            scale(1)
+            rotate(0deg);
+        }
+    }
+    /* NAV TEXT */
+
+    .floating-nav a{
+        text-decoration:none;
+
+        color:#000000;
+
+        font-family:'Press Start 2P', cursive;
+        font-size:12px;
+
+        transition:0.2s ease;
+
+        cursor:pointer;
+    }
+
+    /* HOVER */
+
+    .floating-nav:hover{
+        animation-play-state:paused;
+    }
+
+    .floating-nav a:hover{
+        transform:translateY(-3px);
+
+        opacity:0.5;
+    }
+
+
+    /* FLOAT ANIMATION 여기 수정 부탁 */
+
+    @keyframes floatSide{
+
+        0%{
+            transform:translateX(-50%) translateY(0px);
+        }
+
+        50%{
+            transform:translateX(-50%) translateY(3px);
+        }
+
+        100%{
+            transform:translateX(-50%) translateY(0px);
+        }
+    }
+
+
+    /* MAIN LAYOUT */
+
+    .bigbox{
+        width:100%;
+        min-height:100vh;
+
+        display:flex;
+    }
+
+
+    /* LEFT */
+
+    .left{
+        width:50%;
+
+        background:#ffc53e;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        padding:100px 70px;
+
+        box-sizing:border-box;
+    }
+
+
+    /* RIGHT */
+
+    .right{
+        width:50%;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        padding:30px;
+
+        box-sizing:border-box;
+    }
+
+
+    /* IMAGE */
+
+    .bigimg img{
+        width:100%;
+        max-width:700px;
+
+        display:block;
+    }
+
+
+    /* TEXT AREA */
+
+    .phrase{
+        width:100%;
+        max-width:700px;
+    }
+
+
+    /* HELLO */
+
+    .phrase h1{
+        margin:0;
+
+        font-family:'Press Start 2P', cursive;
+
+        font-size:110px;
+        line-height:0.9;
+
+        margin-bottom:40px;
+    }
+
+
+    /* NAME */
+
+    .phrase h2{
+        margin:0;
+
+        font-family:'Press Start 2P', cursive;
+
+        font-size:56px;
+        line-height:1.2;
+
+        margin-bottom:70px;
+    }
+
+
+    /* BODY TEXT */
+
+    .phrase p{
+        margin:0;
+
+        font-family:"Black And White Picture", system-ui;
+
+        font-size:28px;
+        line-height:1.8;
+
+        word-break:keep-all;
+    }
+
+
+    /* BOTTOM LINK */
+
+    .idol-link{
+        width:100%;
+
+        text-align:center;
+
+        padding:30px 0 60px 0;
+    }
+
+    .idol-link a{
+        font-family:'Press Start 2P', cursive;
+
+        font-size:14px;
+
+        color:blue;
+
+        text-decoration:underline;
+    }
+
+
+    /* MOBILE */
+
+    @media screen and (max-width:1200px){
+
+        .bigbox{
+            flex-direction:column;
+        }
+
+        .left,
+        .right{
+            width:100%;
+        }
+
+        .phrase h1{
+            font-size:72px;
+        }
+
+        .phrase h2{
+            font-size:38px;
+        }
+
+        .phrase p{
+            font-size:22px;
+        }
+
+        .floating-nav{
+            gap:14px;
+
+            padding:16px 20px;
+        }
+
+        .floating-nav a{
+            font-size:8px;
+        }
+    }
+
+
+
+    /*개안*/
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        }
+
+        body{
+        font-size:18px;
+        font-family:"Black And White Picture", system-ui;
+        background:
+        linear-gradient(rgba(255,255,255,0.88), rgba(255,255,255,0.88)),
+        repeating-linear-gradient(
+            45deg,
+            #d9d2ff 0px,
+            #d9d2ff 12px,
+            #ffd6ec 12px,
+            #ffd6ec 24px,
+            #d7f7ff 24px,
+            #d7f7ff 36px
+
+            
+        );
+
+        color:#222;
+        overflow-x:hidden;
+        }
+
+        main{
+        width:100%;
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:60px;
+        padding:40px;
+        }
+
+        /* SECTION 공통 */
+
+        section{
+        width:95%;
+        max-width:1400px;
+        border:3px solid #222;
+        background:#ffffffd8;
+        padding:40px;
+        backdrop-filter:blur(6px);
+        box-shadow:10px 10px 0px #222;
+        }
+
+        /* 타이틀 */
+
+        .title{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        }
+
+        h4{
+        font-size:90px;
+        font-weight:400;
+        letter-spacing:10px;
+        transition:0.5s;
+        color:#4b6dff;
+        cursor:pointer;
+        }
+
+        /* 무지개 깜빡 효과 */
+
+        h4:hover{
+        animation:rainbow 0.5s infinite;
+        }
+
+        @keyframes rainbow{
+        0%{color:#4b6dff;}
+        20%{color:#ff4bc2;}
+        40%{color:#ff7b00;}
+        60%{color:#00d26a;}
+        80%{color:#8f4bff;}
+        100%{color:#ff0000;}
+        }
+
+        /* 첫번째 레이아웃 */
+
+        .intro{
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:40px;
+        align-items:start;
+        }
+
+        .intro img{
+        width:100%;
+        height:800px;
+        object-fit:cover;
+        border:3px solid #222;
+        filter:contrast(110%);
+        }
+
+        .text-box{
+        height:800px;
+        overflow-y:scroll;
+        padding-right:20px;
+        line-height:1.9;
+        }
+
+        .text-box::-webkit-scrollbar{
+        width:10px;
+        }
+
+        .text-box::-webkit-scrollbar-thumb{
+        background:#222;
+        }
+
+        .text-box h1{
+        margin-bottom:20px;
+        font-size:32px;
+        }
+
+        /* 두번째 레이아웃 */
+
+        .bottom{
+        display:grid;
+        grid-template-columns:2fr 1fr;
+        gap:40px;
+        align-items:center;
+        }
+
+        .bottom-text{
+        line-height:1.9;
+        height:500px;
+        overflow-y:scroll;
+        padding-right:20px;
+        }
+
+        .bottom-text::-webkit-scrollbar{
+        width:10px;
+        }
+
+        .bottom-text::-webkit-scrollbar-thumb{
+        background:#444;
+        }
+
+        .bottom img{
+        width:100%;
+        height:400px;
+        object-fit:cover;
+        border:3px solid #222;
+        }
+
+        /* 레트로 느낌 */
+
+        .retro{
+        background:
+        radial-gradient(circle at top left, #fff1f1, transparent 40%),
+        radial-gradient(circle at bottom right, #d4e8ff, transparent 40%),
+        #fff;
+        }
+
+        /* 반응형 */
+
+        @media(max-width:900px){
+
+        .intro{
+            grid-template-columns:1fr;
+        }
+
+        .bottom{
+            grid-template-columns:1fr;
+        }
+
+        h4{
+            font-size:50px;
+        }
+
+        .intro img,
+        .text-box{
+            height:auto;
+        }
+        }
+
+    /* 버튼 섹션 */
+
+    .button-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:300px;
+    }
+
+    /* 버튼 */
+
+    .crazy-btn{
+
+    width:260px;
+    height:100px;
+
+    border:none;
+
+    font-size:40px;
+    font-weight:bold;
+    letter-spacing:4px;
+
+    background:#4b6dff;
+    color:white;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:0.2s;
+
+    box-shadow:
+    0 0 0 #000;
+    }
+
+    /* 마우스 올렸을 때 */
+
+    .crazy-btn:hover{
+
+    animation:
+    rainbowFlash 0.12s infinite,
+    bounceCrazy 0.35s infinite;
+
+    transform-origin:center;
+    }
+
+    /* 무지개 번쩍 */
+
+    @keyframes rainbowFlash{
+
+    0%{
+        background:#ff0000;
+        box-shadow:
+        0 0 20px #ff0000,
+        0 0 40px #ff0000,
+        0 0 80px #ff0000;
+    }
+
+    20%{
+        background:#ff9900;
+        box-shadow:
+        0 0 20px #ff9900,
+        0 0 40px #ff9900,
+        0 0 80px #ff9900;
+    }
+
+    40%{
+        background:#ffee00;
+        box-shadow:
+        0 0 20px #ffee00,
+        0 0 40px #ffee00,
+        0 0 80px #ffee00;
+    }
+
+    60%{
+        background:#00ff88;
+        box-shadow:
+        0 0 20px #00ff88,
+        0 0 40px #00ff88,
+        0 0 80px #00ff88;
+    }
+
+    80%{
+        background:#0088ff;
+        box-shadow:
+        0 0 20px #0088ff,
+        0 0 40px #0088ff,
+        0 0 80px #0088ff;
+    }
+
+    100%{
+        background:#ff00ff;
+        box-shadow:
+        0 0 20px #ff00ff,
+        0 0 40px #ff00ff,
+        0 0 80px #ff00ff;
+    }
+    }
+
+    /* 미친듯이 통통 튀기 */
+
+    @keyframes bounceCrazy{
+
+    0%{
+        transform:
+        translateY(0px)
+        scale(1)
+        rotate(0deg);
+    }
+
+    20%{
+        transform:
+        translateY(-25px)
+        scale(1.15)
+        rotate(-5deg);
+    }
+
+    40%{
+        transform:
+        translateY(10px)
+        scale(0.9)
+        rotate(5deg);
+    }
+
+    60%{
+        transform:
+        translateY(-18px)
+        scale(1.1)
+        rotate(-4deg);
+    }
+
+    80%{
+        transform:
+        translateY(5px)
+        scale(0.95)
+        rotate(4deg);
+    }
+
+    100%{
+        transform:
+        translateY(0px)
+        scale(1)
+        rotate(0deg);
+    }
+    }
+
+
+    @keyframes rainbowBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+    }
+
+
+    /* ==========================================
+    화면 하단 기어다니는 햄스터 애니메이션 (추가 코드)
+    ========================================== */
+
+    .walking-hamster {
+        position: fixed;
+        bottom: 10px;        /* 화면 바닥에서 10px 띄움 */
+        left: -150px;        /* 화면 왼쪽 바깥에서 시작 */
+        width: 80px;         /* 햄스터 크기 (원하는 대로 조절 가능) */
+        height: auto;
+        z-index: 10000;      /* 최상단에 보이도록 설정 */
+        pointer-events: none; /* 마우스 클릭을 방해하지 않도록 설정 */
+        
+        /* 애니메이션 적용: 15초 동안 무한히 반복 */
+        animation: crawlAround 15s linear infinite;
+    }
+
+    @keyframes crawlAround {
+        0% {
+            left: -150px;
+            transform: scaleX(1) translateY(0); /* 정방향 바라봄 */
+        }
+        45% {
+            transform: scaleX(1) translateY(-5px); /* 사뿐사뿐 걷는 느낌 (위로) */
+        }
+        49% {
+            transform: scaleX(1) translateY(0);
+        }
+        50% {
+            left: 100%;                         /* 오른쪽 끝 도달 */
+            transform: scaleX(-1) translateY(0); /* 반대 방향으로 뒤집기 */
+        }
+        95% {
+            transform: scaleX(-1) translateY(-5px); /* 돌아올 때도 사뿐사뿐 */
+        }
+        99% {
+            transform: scaleX(-1) translateY(0);
+        }
+        100% {
+            left: -150px;                       /* 다시 처음 위치로 */
+            transform: scaleX(1) translateY(0);
+        }
+    }
+
+
+    /* ==========================================
+    화면 전체를 날아다니는 햄스터 효과 (날아다니는 햄스터 + 호버 무지개)
+    ========================================== */
+
+    #flying-hamster {
+        position: fixed;
+        width: 60px; /* 햄스터 크기 */
+        height: auto;
+        z-index: 9998; /* 기어다니는 햄스터보다는 높고, 메인 콘텐츠보다는 낮게 */
+        pointer-events: auto; /* 마우스 상호작용 가능 */
+        cursor: crosshair;
+
+        /* 기본 애니메이션 및 설정 */
+        animation: flyAround 18s linear infinite;
+        transition: opacity 0.3s ease; /* 호버 시 부드러운 전환 */
+    }
+
+    /* 마우스 호버 시 효과 */
+    #flying-hamster:hover {
+        /* 이미지 변경: CSS로 배경 이미지를 변경하는 방식을 사용 (src는 숨김) */
+        background-image: url("rainbow-hamster.png") !important; /* 호버 시 무지개 이미지 */
+        background-size: cover;
+        background-repeat: no-repeat;
+        
+        /* 기존 src 이미지를 숨김 */
+        opacity: 0; 
+        
+        /* 추가 무지개 광선 효과 */
+        filter: hue-rotate(360deg); /* 단순 무지개 색 회전 */
+        box-shadow: 0 0 15px 5px rgba(255, 0, 0, 0.7); /* 임시 광선 */
+    }
+
+    /* 호버 시 이미지가 변경된 후, 추가 무지개 광선 효과 */
+    #flying-hamster:hover::after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: linear-gradient(to right, red, orange, yellow, green, blue, indigo, violet);
+        background-size: 200% auto;
+        animation: rainbowShift 1s linear infinite;
+        mix-blend-mode: color-dodge; /* 색상 혼합 모드 */
+        border-radius: 50%;
+        opacity: 0.8;
+    }
+
+    @keyframes rainbowShift {
+        0% { background-position: 0% 50%; }
+        100% { background-position: 100% 50%; }
+    }
+
+    @keyframes flyAround {
+        0% {
+            top: 10%;
+            left: 10%;
+            transform: translate(0, 0) scaleX(1);
+        }
+        15% {
+            top: 30%;
+            left: 80%;
+            transform: translate(10px, 10px) scaleX(1);
+        }
+        30% {
+            top: 70%;
+            left: 60%;
+            transform: translate(0, 0) scaleX(1);
+        }
+        45% {
+            top: 80%;
+            left: 20%;
+            transform: translate(-10px, -10px) scaleX(1);
+        }
+        60% {
+            top: 50%;
+            left: 50%;
+            transform: translate(0, 0) scaleX(-1); /* 방향 전환 */
+        }
+        75% {
+            top: 20%;
+            left: 70%;
+            transform: translate(10px, -10px) scaleX(-1);
+        }
+        90% {
+            top: 90%;
+            left: 10%;
+            transform: translate(0, 0) scaleX(-1);
+        }
+        100% {
+            top: 10%;
+            left: 10%;
+            transform: translate(0, 0) scaleX(1);
+        }
+    }
+
+    /* RESET */
+
+
+    body{
+    margin:0;
+    padding:0;
+
+
+    background-color: #ffffff;
+    color:#000000;
+    font-family: "Black And White Picture", system-ui;
+    font-size: 14px;
+    overflow-x:hidden;
+    }
+
+
+
+
+
+
+    /* MAIN LAYOUT */
+
+
+    .bigbox{
+    width:100%;
+    min-height:100vh;
+
+
+    display:flex;
+    }
+
+
+
+
+    /* LEFT */
+
+
+    .left{
+    width:50%;
+    background-color: rgb(241, 229, 0);
+
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+
+    padding:100px 60px;
+
+
+    box-sizing:border-box;
+    }
+
+
+
+
+
+    /* RIGHT */
+
+
+    .right{
+    width:50%;
+
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+
+    padding:30px;
+
+
+    box-sizing:border-box;
+    }
+
+
+
+
+    /* IMAGE */
+
+
+    .bigimg img{
+    width:100%;
+    max-width:700px;
+
+
+    display:block;
+    }
+
+
+
+
+    /* TEXT AREA */
+
+    .phrase{
+    width:100%;
+    max-width:700px;
+    }
+
+
+
+
+    /* HELLO */
+
+
+    .phrase h1{
+    margin:0;
+
+
+    font-family:'Press Start 2P', cursive;
+
+
+    font-size:110px;
+    line-height:0.9;
+
+
+    margin-bottom:40px;
+    }
+
+
+
+
+    /* NAME */
+
+
+    .phrase h2{
+    margin:0;
+
+
+    font-family:'Press Start 2P', cursive;
+
+
+    font-size:56px;
+    line-height:1.2;
+    margin-bottom:70px;
+    }
+
+
+
+
+    /* BODY TEXT */
+
+
+    .phrase p{
+    margin:0;
+
+
+    font-family:"Black And White Picture", system-ui;
+
+
+    font-size:2em;
+    line-height:1.8;
+
+
+    word-break:keep-all;
+    }
+
+    /* FLOAT ANIMATION */
+
+
+    @keyframes floatSide{
+
+
+    0%{
+        transform:translateX(-50%) translateY(0px);
+    }
+
+
+    50%{
+        transform:translateX(-50%) translateY(3px);
+    }
+
+
+    100%{
+        transform:translateX(-50%) translateY(0px);
+    }
+    }
+    /* MOBILE */
+
+
+    @media screen and (max-width:1200px){
+
+
+    .bigbox{
+        flex-direction:column;
+    }
+
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+
+    .phrase h1{
+        font-size:72px;
+    }
+
+
+    .phrase h2{
+            font-size:38px;
+    }
+
+
+    .phrase p{
+        font-size:22px;
+    }
+
+
+    }
+
+
+    /* SECTION 3 */
+
+    .gallery-section{
+
+        width:95%;
+        max-width:1400px;
+
+        padding:60px;
+
+        display:flex;
+        flex-direction:column;
+
+        gap:40px;
+    }
+
+    .gallery-section h3{
+
+        font-size:60px;
+        text-align:center;
+
+        font-family:'Press Start 2P', cursive;
+    }
+
+    /* 사진 3장 */
+
+    .gallery-grid{
+
+        display:grid;
+
+        grid-template-columns:
+        repeat(3, 1fr);
+
+        gap:20px;
+    }
+
+    .gallery-grid img{
+
+        width:100%;
+        height:350px;
+
+        object-fit:cover;
+
+        border:3px solid #222;
+
+        transition:0.4s;
+    }
+
+    /* 호버 */
+
+    .gallery-grid img:hover{
+
+        transform:
+        translateY(-10px)
+        rotate(-2deg);
+
+        box-shadow:
+        10px 10px 0px #222;
+    }
+
+    /* 글 */
+
+    .gallery-text{
+
+        max-width:900px;
+
+        margin:0 auto;
+
+        text-align:center;
+
+        line-height:2;
+
+        font-size:28px;
+    }
+
+
+
+
+
+
+
+
+
+    .thought-zone{
+
+        width:95%;
+        max-width:1400px;
+
+        display:flex;
+        justify-content:space-between;
+        gap:30px;
+
+        margin-top:40px;
+    }
+
+    .thought-box{
+
+        flex:1;
+
+        min-height:300px;
+
+        padding:35px;
+
+        background:#000000;
+
+        border:3px solid #000;
+
+        transition:.4s;
+
+        cursor:pointer;
+
+        position:relative;
+    }
+
+    .thought-box h2{
+
+        font-family:'Press Start 2P', cursive;
+
+        font-size:18px;
+
+        margin-bottom:30px;
+    }
+
+    .thought-box p{
+
+        font-size:28px;
+
+        line-height:1.8;
+    }
+
+    /* 마우스 가까이 오면 사라짐 */
+
+    .thought-box.hide{
+
+        opacity:0;
+
+        transform:scale(.7);
+    }
+
+
+
+
+    .thought-box iframe{
+        width:100%;
+        height:250px;
+
+        margin-top:20px;
+
+        border:none;
+        border-radius:12px;
+
+        display:block;
+    }
+
+
+
