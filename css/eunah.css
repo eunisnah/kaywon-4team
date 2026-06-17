@@ -1,0 +1,293 @@
+/* RESET */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: "Black And White Picture", system-ui;
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+/* 공통 컨테이너 (여백 가이드) */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+/* MAIN LAYOUT */
+.bigbox {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* LEFT: 원본의 쨍한 블루 유지 */
+.left {
+    width: 50%;
+    background-color: rgb(36, 36, 253); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 60px;
+    box-sizing: border-box;
+    color: #ffffff;
+}
+
+/* RIGHT */
+.right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+    background-color: #f5f7fa;
+}
+
+/* IMAGE */
+.bigimg img {
+    width: 100%;
+    max-width: 700px;
+    display: block;
+    object-fit: contain;
+}
+
+/* TEXT AREA */
+.phrase {
+    width: 100%;
+    max-width: 700px;
+}
+
+/* HELLO & I'M */
+.phrase h1 {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 110px;
+    line-height: 0.9;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+/* BODY TEXT */
+.phrase p {
+    margin: 0;
+    margin-top: 40px;
+    font-family: "Black And White Picture", system-ui;
+    font-size: 2em;
+    line-height: 1.8;
+    word-break: keep-all;
+    color: #ffffff;
+}
+
+
+/* ================= BLOCK 2 (스크린샷 영역) ================= */
+.block2 {
+    background-color: #5577ff; 
+    padding: 80px 0;
+    color: #ffffff;
+}
+
+.block2 h2 {
+    font-size: 3em;
+    text-align: center;
+    margin-bottom: 50px;
+    word-break: keep-all;
+}
+
+/* 좌우 카드 정렬을 위한 Flex */
+.work-gallery {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+}
+
+/* 스크린샷 개별 카드 구조 */
+.work-card {
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 2px solid #ffffff;
+    border-radius: 12px;
+    width: 50%;
+    overflow: hidden;
+    box-sizing: border-box;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-img {
+    background-color: #0000bd;
+    padding: 15px;
+}
+
+.card-img img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    display: block;
+}
+
+.card-text {
+    padding: 25px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* 프로젝트 타이틀 h3 크기 하향 조정 */
+.card-text h3 {
+    font-size: 1.8em; 
+    margin-bottom: 10px;
+    font-weight: bold;
+    font-family: 'Press Start 2P', cursive;
+    color: #ffffff;
+}
+
+.card-text p {
+    font-size: 1.6em;
+    line-height: 1.6;
+    word-break: keep-all;
+    color: #ffffff;
+}
+
+
+/* ================= BLOCK 3 (iframe 영역) ================= */
+.block3 {
+    background-color: blue; 
+    padding: 80px 0;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* 소개글 h3 크기 하향 조정 */
+.block3 h3 {
+    font-size: 2.2em; 
+    line-height: 1.5;
+    max-width: 900px;
+    margin: 0 auto 20px auto;
+    word-break: keep-all;
+}
+
+.block3-desc {
+    font-size: 1.6em;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 40px;
+    word-break: keep-all;
+}
+
+/* iframe 반응형 박스 */
+.iframe-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    height: 600px;
+    margin: 0 auto;
+    border: 4px solid #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+}
+
+.iframe-wrapper iframe {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ================= 🖤 2안 적용: YOUTUBE AREA (yongchan) ================= */
+.yongchan {
+    width: 100%;
+    padding: 80px 0 100px 0;
+    background-color: #0b0f19; /* 깊고 어두운 시네마틱 다크 네이비 배경 */
+    color: #ffffff; 
+    text-align: center;
+}
+
+/* yongchan 내부 추가 코멘트 p 태그 스타일 */
+.yongchan p {
+    font-family: "Black And White Picture", system-ui;
+    font-size: 2em;
+    line-height: 1.6;
+    margin-top: 35px; /* 유튜브 영상과의 간격 */
+    color: #ffffff !important; /* 공동 CSS 통합 시 글자색 흰색 강제 유지 */
+    word-break: keep-all;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.95; /* 글씨가 다크 배경 대비 너무 눈부시지 않게 미세 조절 */
+}
+
+/* 유튜브 16:9 비율 유지하는 반응형 래퍼 */
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 800px; /* 너무 커지지 않게 가로 제한 */
+    margin: 0 auto;
+    padding-bottom: 56.25%; /* 16:9 황금 비율 */
+    height: 0;
+    border: 4px solid rgb(36, 36, 253); /* 어두운 배경 위에서 돋보이는 메인 블루 테두리 */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* ================= RESPONSIVE (반응형 모바일) ================= */
+@media screen and (max-width: 1200px) {
+    .bigbox {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+        padding: 60px 30px;
+    }
+
+    .phrase h1 {
+        font-size: 72px;
+    }
+
+    .phrase p {
+        font-size: 22px;
+    }
+
+    /* 모바일 스크린샷 한 줄 정렬 */
+    .work-gallery {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .work-card {
+        width: 100%;
+    }
+    
+    .card-img img {
+        height: 220px;
+    }
+
+    .block2 h2 {
+        font-size: 2.2em;
+    }
+
+    .block3 h3 {
+        font-size: 1.6em;
+    }
+    
+    .iframe-wrapper {
+        height: 400px;
+    }
+    
+    .yongchan {
+        padding: 50px 0 70px 0;
+    }
+    
+    .yongchan p {
+        font-size: 1.6em;
+    }
+}
