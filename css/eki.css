@@ -1,0 +1,867 @@
+/* RESET */
+
+body{
+    margin:0;
+    padding:0;
+
+    background:#ffffff;
+    color:#000000;
+
+    overflow-x:hidden;
+}
+
+
+/* 네비게이션 전체 */
+
+.floating-nav{
+    position:fixed;
+
+    top:24px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:22px;
+
+    padding:20px 38px;
+
+    background:#ffffffcc;
+
+    backdrop-filter:blur(10px);
+
+    border:3px solid #000;
+
+    border-radius:999px;
+
+    z-index:9999;
+
+    transition:0.3s;
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.2);
+
+    overflow:visible;
+}
+
+/* 버튼 가까워지면 전체 네비 튀기 */
+
+.floating-nav:hover{
+
+    animation:navBounce 0.5s ease;
+
+    box-shadow:
+    0 0 20px #ff00cc,
+    0 0 40px #00ffff,
+    0 0 70px #ffee00;
+
+}
+
+/* 반짝이 효과 */
+
+.floating-nav::before,
+.floating-nav::after{
+
+    content:"✨";
+
+    position:absolute;
+
+    font-size:30px;
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+/* 왼쪽 반짝 */
+
+.floating-nav:hover::before{
+
+    left:-30px;
+    top:-20px;
+
+    opacity:1;
+
+    animation:sparkleLeft 0.8s infinite;
+}
+
+/* 오른쪽 반짝 */
+
+.floating-nav:hover::after{
+
+    right:-30px;
+    bottom:-20px;
+
+    opacity:1;
+
+    animation:sparkleRight 0.8s infinite;
+}
+
+/* 링크 */
+
+.floating-nav a{
+    text-decoration:none;
+}
+
+/* 글자 */
+
+.floating-nav h3{
+
+    font-family:'Press Start 2P', cursive;
+
+
+    font-size:24px;
+
+    color:#222;
+
+    transition:0.2s;
+
+    cursor:pointer;
+
+    display:inline-block;
+}
+
+/* 각각 호버 */
+
+.floating-nav a:hover h3{
+
+    animation:
+    rainbowCrazy 0.12s infinite,
+    jumpCrazy 0.35s infinite;
+}
+
+/* 네비 전체 튀기 */
+
+@keyframes navBounce{
+
+    0%{
+        transform:translateX(-50%) translateY(0px) scale(1);
+    }
+
+    30%{
+        transform:translateX(-50%) translateY(-18px) scale(1.08);
+    }
+
+    60%{
+        transform:translateX(-50%) translateY(6px) scale(0.96);
+    }
+
+    100%{
+        transform:translateX(-50%) translateY(0px) scale(1);
+    }
+}
+
+/* 반짝 왼쪽 */
+
+@keyframes sparkleLeft{
+
+    0%{
+        transform:translateY(0px) rotate(0deg) scale(1);
+        opacity:0;
+    }
+
+    50%{
+        transform:translateY(-12px) rotate(20deg) scale(1.5);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-24px) rotate(-20deg) scale(0.8);
+        opacity:0;
+    }
+}
+
+/* 반짝 오른쪽 */
+
+@keyframes sparkleRight{
+
+    0%{
+        transform:translateY(0px) rotate(0deg) scale(1);
+        opacity:0;
+    }
+
+    50%{
+        transform:translateY(12px) rotate(-20deg) scale(1.5);
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(24px) rotate(20deg) scale(0.8);
+        opacity:0;
+    }
+}
+
+/* 무지개 효과 */
+
+@keyframes rainbowCrazy{
+
+    0%{
+        color:#ff0000;
+        text-shadow:
+        0 0 10px #ff0000,
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+    }
+
+    16%{
+        color:#ff8800;
+    }
+
+    32%{
+        color:#ffee00;
+    }
+
+    48%{
+        color:#00ff88;
+    }
+
+    64%{
+        color:#0088ff;
+    }
+
+    80%{
+        color:#7a00ff;
+    }
+
+    100%{
+        color:#ff00cc;
+    }
+}
+
+/* 글자 통통 튀기 */
+
+@keyframes jumpCrazy{
+
+    0%{
+        transform:
+        translateY(0px)
+        scale(1)
+        rotate(0deg);
+    }
+
+    20%{
+        transform:
+        translateY(-18px)
+        scale(1.2)
+        rotate(-8deg);
+    }
+
+    40%{
+        transform:
+        translateY(8px)
+        scale(0.9)
+        rotate(8deg);
+    }
+
+    60%{
+        transform:
+        translateY(-14px)
+        scale(1.15)
+        rotate(-6deg);
+    }
+
+    80%{
+        transform:
+        translateY(5px)
+        scale(0.95)
+        rotate(6deg);
+    }
+
+    100%{
+        transform:
+        translateY(0px)
+        scale(1)
+        rotate(0deg);
+    }
+}
+
+
+/* HOVER */
+
+.floating-nav:hover{
+    animation-play-state:paused;
+}
+
+.floating-nav a:hover{
+    transform:translateY(-3px);
+
+    opacity:0.5;
+}
+
+
+
+
+
+/* MAIN LAYOUT */
+
+.bigbox{
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+}
+
+
+/* LEFT */
+
+.left{
+    width:50%;
+
+    background:#fc0369;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:100px 60px;
+
+    box-sizing:border-box;
+}
+
+
+/* RIGHT */
+
+.right{
+    width:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:30px;
+
+    box-sizing:border-box;
+}
+
+
+/* IMAGE */
+
+.bigimg img{
+    width:100%;
+    max-width:600px;
+
+    display:block;
+}
+
+
+/* TEXT AREA */
+
+.phrase{
+    width:100%;
+    max-width:700px;
+}
+
+
+/* HELLO */
+
+.phrase h1{
+    margin:0;
+
+    font-family:'Press Start 2P', cursive;
+
+    font-size:85px;
+    line-height:0.9;
+
+    margin-bottom:40px;
+}
+
+
+/* NAME */
+
+.phrase h2{
+    margin:0;
+
+    font-family:'Press Start 2P', cursive;
+
+    font-size:40px;
+    line-height:1.2;
+
+    margin-bottom:70px;
+}
+
+
+/* BODY TEXT */
+
+.phrase p{
+    margin:0;
+
+    font-family: "Orbit", sans-serif;
+
+
+    font-size:1.3em;
+   line-height:1.8;
+
+
+   word-break:keep-all;
+
+}
+
+
+
+
+
+
+/* ------------------------------
+   WIKI PAGE
+------------------------------ */
+
+.wiki-page{
+    width:100%;
+    max-width:1200px;
+
+    margin:60px auto;
+
+    padding:60px 40px;
+
+    box-sizing:border-box;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+
+/* ------------------------------
+   TITLE
+------------------------------ */
+
+.title-section{
+    width:100%;
+
+    border-bottom:2px solid #d8d8d8;
+
+    padding-bottom:12px;
+
+    margin-bottom:10px;
+}
+
+.main-title{
+    font-size:40px;
+    font-weight:400;
+
+    letter-spacing:5px;
+    line-height:0.95;
+
+    color:#222;
+}
+
+
+/* ------------------------------
+   ICON
+------------------------------ */
+
+.icon-section{
+    width:100%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 0;
+
+    border-bottom:2px solid #d8d8d8;
+
+    margin-bottom:18px;
+}
+
+.icon-text{
+    font-size:30px;
+    color:#555;
+}
+
+.icon-box{
+    display:flex;
+    gap:30px;
+}
+
+.icon-box h3,
+.icon-box h4{
+    font-size:30px;
+    color:#555;
+}
+
+
+/* ------------------------------
+   ANIMAL LIST
+------------------------------ */
+
+.animal-list{
+    width:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+
+    gap:50px;
+
+    flex-wrap:wrap;
+
+    margin-top:30px;
+}
+
+.animal-item{
+    width:160px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+}
+
+.animal-item img{
+    width:160px;
+    height:160px;
+
+    object-fit:cover;
+
+    display:block;
+
+    margin-bottom:15px;
+
+    border:2px solid #d8d8d8;
+
+    transition:.3s ease;
+}
+
+.animal-item:hover img{
+    transform:scale(1.05);
+    filter:grayscale(100%);
+}
+
+.animal-item h2{
+    margin-bottom:10px;
+
+    font-size:22px;
+    font-weight:400;
+
+    line-height:1.2;
+}
+
+.animal-item p{
+    font-size:16px;
+    line-height:1.4;
+}
+
+.animal-item a{
+    color:#222;
+    text-decoration:none;
+}
+
+.animal-item a:hover{
+    text-decoration:underline;
+}
+
+
+/* ------------------------------
+   DETAILS
+------------------------------ */
+
+details summary{
+    display:block;
+
+    list-style:none;
+
+    cursor:pointer;
+
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+details summary::-webkit-details-marker{
+    display:none;
+}
+
+details summary::marker{
+    display:none;
+    content:"";
+}
+
+.animal-info{
+    margin-top:15px;
+
+    padding:12px;
+
+    border:1px solid #d8d8d8;
+
+    background:#fafafa;
+
+    line-height:1.6;
+}
+
+
+/* ------------------------------
+   ARCHIVE
+------------------------------ */
+
+.archive-section{
+    width:100%;
+    max-width:1100px;
+
+    margin:0 auto;
+
+    padding:60px 40px 180px;
+
+    box-sizing:border-box;
+}
+
+.video-links{
+    display:grid;
+
+    grid-template-columns:repeat(4, 1fr);
+
+    gap:15px 25px;
+
+    margin-bottom:50px;
+}
+
+.video-links a{
+    color:blue;
+
+    text-decoration:underline;
+
+    font-size:16px;
+}
+
+.video-area{
+    width:100%;
+}
+
+.video-area iframe{
+    width:100%;
+
+    aspect-ratio:16 / 9;
+
+    border:none;
+
+    display:block;
+}
+
+
+/* ------------------------------
+   CONTACT
+------------------------------ */
+
+.contact-section{
+    width:100%;
+
+    min-height:100vh;
+
+    background:#fc0369;
+
+    padding:40px 30px;
+
+    box-sizing:border-box;
+}
+
+.top-text{
+    font-size:20px;
+
+    letter-spacing:6px;
+}
+
+.contact-content{
+    width:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+
+    margin-top:180px;
+}
+
+.contact-content h2{
+    font-size:40px;
+    font-weight:300;
+
+    letter-spacing:5px;
+}
+
+.contact-content h3{
+    font-size:30px;
+    font-weight:300;
+
+    letter-spacing:5px;
+
+    margin:10px 0 40px;
+}
+
+.contact-content textarea{
+    width:min(100%, 500px);
+
+    height:160px;
+
+    padding:20px;
+
+    box-sizing:border-box;
+
+    border:1px solid #555;
+
+    background:#f4f4f4;
+
+    resize:none;
+
+    font-size:18px;
+
+    line-height:1.8;
+}
+
+.contact-content button{
+    width:180px;
+    height:50px;
+
+    margin-top:25px;
+
+    background:transparent;
+
+    border:1px solid #555;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+.contact-content button:hover{
+    background:#000;
+    color:#fff;
+}
+
+
+/* ------------------------------
+   TABLET
+------------------------------ */
+
+@media (max-width:1200px){
+
+    .bigbox{
+        flex-direction:column;
+    }
+
+    .left,
+    .right{
+        width:100%;
+    }
+
+    .phrase h1{
+        font-size:60px;
+    }
+
+    .phrase h2{
+        font-size:38px;
+    }
+
+    .phrase p{
+        font-size:18px;
+    }
+
+    .floating-nav{
+        gap:14px;
+        padding:16px 20px;
+    }
+
+    .floating-nav a{
+        font-size:8px;
+    }
+}
+
+
+/* ------------------------------
+   MOBILE
+------------------------------ */
+
+@media (max-width:768px){
+
+    .wiki-page,
+    .archive-section{
+        padding:30px 20px;
+        margin-bottom: 150px;
+    }
+
+    .main-title{
+        font-size:30px;
+        letter-spacing:3px;
+    }
+
+    .icon-text{
+        font-size:22px;
+    }
+
+    .animal-list{
+        gap:35px;
+    }
+
+    .animal-item{
+        width:140px;
+    }
+
+    .animal-item img{
+        width:140px;
+        height:140px;
+    }
+
+    .animal-item h2{
+        font-size:20px;
+    }
+
+    .animal-item p{
+        font-size:15px;
+    }
+
+    .video-links{
+        grid-template-columns:repeat(2, 1fr);
+        gap:12px;
+        
+    }
+
+    .contact-content{
+        margin-top:120px;
+    }
+
+    .contact-content h2{
+        font-size:28px;
+    }
+
+    .contact-content h3{
+        font-size:22px;
+    }
+
+    .contact-content textarea{
+        width:100%;
+        max-width:450px;
+    }
+}
+
+
+/* ------------------------------
+   SMALL MOBILE
+------------------------------ */
+
+@media (max-width:480px){
+
+    .main-title{
+        font-size:24px;
+        letter-spacing:2px;
+    }
+
+    .animal-item{
+        width:120px;
+    }
+
+    .animal-item img{
+        width:120px;
+        height:120px;
+    }
+
+    .video-links{
+        grid-template-columns:1fr;
+    }
+
+    .contact-content textarea{
+        width:100%;
+    }
+}
