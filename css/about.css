@@ -9,6 +9,76 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
+.floating-nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 20px 38px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 3px solid #000;
+    border-radius: 999px;
+    z-index: 9999;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: visible;
+}
+
+.floating-nav:hover {
+    animation: navBounce 0.5s ease;
+    box-shadow:
+        0 0 20px #ff00cc,
+        0 0 40px #00ffff,
+        0 0 70px #ffee00;
+}
+
+.floating-nav::before,
+.floating-nav::after {
+    content: "✨";
+    position: absolute;
+    font-size: 30px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-nav:hover::before {
+    left: -30px;
+    top: -20px;
+    opacity: 1;
+    animation: sparkleLeft 0.8s infinite;
+}
+
+.floating-nav:hover::after {
+    right: -30px;
+    bottom: -20px;
+    opacity: 1;
+    animation: sparkleRight 0.8s infinite;
+}
+
+.floating-nav a {
+    text-decoration: none;
+}
+
+.floating-nav h3 {
+    font-family: 'Press Start 2P', cursive, sans-serif;
+    font-size: 20px;
+    color: #222;
+    transition: 0.2s;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.floating-nav a:hover h3 {
+    animation:
+        rainbowCrazy 0.12s infinite,
+        jumpCrazy 0.35s infinite;
+}
+
 .about {
     width: 100%;
     padding: 80px 30px;
@@ -56,6 +126,15 @@ body {
 }
 
 @media (max-width: 768px) {
+    .floating-nav {
+        padding: 12px 24px;
+        gap: 14px;
+    }
+
+    .floating-nav h3 {
+        font-size: 12px;
+    }
+
     .speech-box p {
         font-size: 1rem;
     }
@@ -64,4 +143,34 @@ body {
         max-width: 100%;
         padding: 20px;
     }
+}
+
+@keyframes navBounce {
+    0% { transform: translateX(-50%) translateY(0px) scale(1); }
+    30% { transform: translateX(-50%) translateY(-18px) scale(1.08); }
+    60% { transform: translateX(-50%) translateY(6px) scale(0.96); }
+    100% { transform: translateX(-50%) translateY(0px) scale(1); }
+}
+
+@keyframes sparkleLeft {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+    50% { transform: translateY(-12px) rotate(20deg) scale(1.5); opacity: 1; }
+    100% { transform: translateY(-24px) rotate(-20deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes sparkleRight {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+    50% { transform: translateY(12px) rotate(-20deg) scale(1.5); opacity: 1; }
+    100% { transform: translateY(24px) rotate(20deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes rainbowCrazy {
+    0% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+    50% { color: #00ff88; }
+    100% { color: #ff00cc; }
+}
+
+@keyframes jumpCrazy {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
 }
