@@ -1,0 +1,144 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   1. GLOBAL RESET & BASE RULES (공통 초기화 및 폰트 가져오기)
+   ========================================================================== */
+/* 구글 폰트: 레트로 영문(Press Start 2P) & 공통 한글(Orbit) */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbit&display=swap');
+
+html {
+    scroll-behavior: smooth;
+    box-sizing: border-box;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #000000;
+    overflow-x: hidden;
+    font-size: 16px; 
+    /* 기본 폰트를 Orbit으로 지정하여 모든 한글 영역에 자연스럽게 적용되도록 설정 */
+    font-family: 'Orbit', sans-serif; 
+}
+
+
+
+@keyframes navBounce {
+    0% { transform: translateX(-50%) translateY(0px) scale(1); }
+    30% { transform: translateX(-50%) translateY(-18px) scale(1.08); }
+    60% { transform: translateX(-50%) translateY(6px) scale(0.96); }
+    100% { transform: translateX(-50%) translateY(0px) scale(1); }
+}
+@keyframes rainbowCrazy {
+    0% { color: #ff0000; text-shadow: 0 0 10px #ff0000; }
+    50% { color: #00ff88; }
+    100% { color: #ff00cc; }
+}
+@keyframes jumpCrazy {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+
+/* ==========================================================================
+   3. MEMBER: eunah & eki CSS 스페이스 (한글 Orbit 적용 대비)
+   ========================================================================== */
+.eunah-page .bigbox { display: flex; width: 100%; min-height: 100vh; }
+.eunah-page p, .eunah-page span, .eunah-page div { font-family: 'Orbit', sans-serif; }
+
+.eki-page .bigbox { display: flex; width: 100%; min-height: 100vh; }
+.eki-page p, .eki-page span, .eki-page div { font-family: 'Orbit', sans-serif; }
+
+
+/* ==========================================================================
+   4. MEMBER: yun (황현서) 전용 CSS 스페이스 (한글 Orbit 변경 완료)
+   ========================================================================== */
+.yun-page body { font-family: 'Orbit', sans-serif; } /* 기존 Black And White Picture에서 Orbit으로 변경 */
+.yun-page .bigbox { width: 100%; min-height: 100vh; display: flex; }
+.yun-page .left { width: 50%; background-color: rgb(241, 229, 0); display: flex; justify-content: center; align-items: center; padding: 100px 60px; }
+.yun-page .right { width: 50%; display: flex; justify-content: center; align-items: center; padding: 30px; }
+
+.yun-page .phrase h1 { font-family: 'Press Start 2P', cursive; font-size: 110px; line-height: 0.9; margin-bottom: 40px; }
+.yun-page .phrase p { font-family: 'Orbit', sans-serif; font-size: 1.3em; line-height: 1.8; color: #000; letter-spacing: -0.5px; } /* 가독성을 위해 단위를 em 비율 조정 및 자간 최적화 */
+
+.yun-main .retro { background: rgba(255, 255, 255, 0.85); color: #222222; border: 3px solid #222; box-shadow: 10px 10px 0px #222; padding: 40px; margin: 20px auto; max-width: 1400px; }
+.yun-main .retro h2, .yun-main .retro h3 { font-family: 'Orbit', sans-serif; font-weight: bold; }
+.yun-main .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.yun-main .intro img { width: 100%; height: 500px; object-fit: cover; border: 3px solid #222; }
+.yun-main .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.yun-main .gallery-grid img { width: 100%; height: 250px; object-fit: cover; border: 3px solid #222; transition: 0.4s; }
+.yun-main .gallery-grid img:hover { transform: translateY(-10px) rotate(-2deg); box-shadow: 10px 10px 0px #222; }
+
+/* 햄스터 애니메이션 레이어 */
+.yun-main .walking-hamster { position: absolute; bottom: 10px; left: -150px; width: 80px; z-index: 100; animation: crawlAround 15s linear infinite; }
+.yun-main #flying-hamster { position: absolute; width: 60px; z-index: 99; animation: flyAround 18s linear infinite; }
+.yun-main .thought-zone { display: flex; gap: 30px; margin-top: 40px; max-width: 1400px; }
+.yun-main .thought-box { flex: 1; padding: 35px; border: 3px solid #000; background: #fff; box-shadow: 8px 8px 0px #000; }
+.yun-main .thought-box h2 { font-family: 'Orbit', sans-serif; }
+.yun-main .thought-box iframe { width: 100%; height: 250px; border: 3px solid #000; margin-top: 15px; }
+
+@keyframes crawlAround { 0% { left: -150px; transform: scaleX(1); } 50% { left: 100%; transform: scaleX(-1); } 100% { left: -150px; transform: scaleX(1); } }
+@keyframes flyAround { 0%, 100% { top: 10%; left: 10%; } 50% { top: 60%; left: 80%; } }
+
+
+/* ==========================================================================
+   5. MEMBER: tym (태영민) 전용 CSS 스페이스 (한글 Orbit 적용 완료)
+   ========================================================================== */
+.tym-page body { font-family: 'Orbit', sans-serif; } 
+.tym-page .bigbox { width: 100%; min-height: 100vh; display: flex; }
+.tym-page .left { width: 50%; background: #00ff4c; display: flex; justify-content: center; align-items: center; padding: 100px 60px; }
+.tym-page .right { width: 50%; display: flex; justify-content: center; align-items: center; padding: 30px; }
+.tym-page .bigimg img { width: 100%; max-width: 600px; display: block; }
+
+.tym-page .phrase h1 { margin: 0; font-family: 'Press Start 2P', cursive; font-size: 85px; line-height: 0.9; margin-bottom: 40px; }
+.tym-page .kor { font-family: "Orbit", sans-serif; font-size: 24px; line-height: 1.8; word-break: keep-all; color: #000; }
+
+/* 페이스 그리드 */
+.tym-page .love-section { width: 100%; min-height: 100vh; background: #000; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 120px 30px; }
+.tym-page .section-title { color: #ffffff; font-family: 'Press Start 2P', cursive; font-size: 24px; text-align: center; margin-bottom: 70px; }
+.tym-page .face-grid { width: 100%; max-width: 1300px; display: grid; grid-template-columns: repeat(8, 1fr); gap: 35px 30px; justify-items: center; }
+.tym-page .face { width: 100%; max-width: 95px; display: block; }
+.tym-page .special-face { display: flex; transition: .3s; }
+.tym-page .special-face:hover { transform: scale(1.35); z-index: 10; }
+.tym-page .special-face:hover .face { filter: drop-shadow(0 0 15px #00ff00); }
+
+/* 링크 섹션 */
+.tym-page #idol { width: 100%; background: #fff; display: flex; flex-direction: column; align-items: center; padding: 150px 20px; }
+.tym-page .idol-link { width: 100%; max-width: 1200px; display: flex; flex-direction: column; align-items: center; margin-bottom: 250px; }
+.tym-page .idol-link a { font-family: 'Press Start 2P', cursive; font-size: 12px; color: #000; text-decoration: none; display: block; margin: 40px 0; text-align: center; }
+.tym-page .link-img-top, .tym-page .link-img-bottom { max-width: 100%; height: auto; display: block; }
+
+/* 이스터에그 고백 페이지 및 푸터 */
+.tym-page .love-page { width: 100%; min-height: 100vh; background: #000; display: flex; justify-content: center; align-items: center; padding: 120px 30px; }
+.tym-page .love-title { font-family: 'Press Start 2P', cursive; color: #fff; font-size: 52px; margin-bottom: 100px; text-align: center; }
+.tym-page .love-text { color: #d9d9d9; font-family: "Orbit", sans-serif; font-size: 22px; line-height: 2.6; max-width: 900px; margin: 0 auto; text-align: center; }
+.tym-page .back-to-top { display: inline-block; cursor: pointer; transition: transform 0.3s ease; margin-top: 80px; }
+.tym-page .back-to-top:hover { transform: scale(1.35); }
+.tym-page .up-face { max-width: 95px; display: block; }
+
+.tym-page footer { background: #ffffff; color: #000000; text-align: center; padding: 40px 20px; font-family: 'Press Start 2P', cursive; font-size: 10px; }
+
+
+/* ==========================================================================
+   6. RESPONSIVE MEDIA QUERIES (반응형 모바일 미디어 쿼리 표준화)
+   ========================================================================== */
+@media screen and (max-width: 1200px) {
+    .yun-page .bigbox, .tym-page .bigbox { flex-direction: column; }
+    .yun-page .left, .yun-page .right, .tym-page .left, .tym-page .right { width: 100%; }
+    .tym-page .face-grid { grid-template-columns: repeat(6, 1fr); }
+    .yun-main .intro { grid-template-columns: 1fr; }
+}
+
+@media screen and (max-width: 768px) {
+    .floating-nav { padding: 12px 24px; gap: 14px; }
+    .floating-nav h3 { font-size: 12px; }
+    .tym-page .face-grid { grid-template-columns: repeat(4, 1fr); }
+    .tym-page .face { max-width: 60px; }
+    .tym-page .love-title { font-size: 24px; }
+    .tym-page .love-text { font-size: 1.0em; }
+}
