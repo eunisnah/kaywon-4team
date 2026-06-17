@@ -1,0 +1,525 @@
+/* RESET & GLOBAL */
+html {
+    scroll-behavior: smooth; /* 부드러운 스크롤 이동 활성화 */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: "Black And White Picture", system-ui;
+    font-size: 30px;
+    overflow-x: hidden;
+}
+
+/* MAIN LAYOUT */
+.bigbox {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+}
+
+/* FLOATING NAVIGATION */
+.floating-nav {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 20px 38px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border: 3px solid #000;
+    border-radius: 999px;
+    z-index: 9999;
+    transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    overflow: visible;
+}
+
+/* 네비게이션 근처 마우스 호버 시 튕김 및 네온 효과 */
+.floating-nav:hover {
+    animation: navBounce 0.5s ease;
+    box-shadow: 
+        0 0 20px #ff00cc,
+        0 0 40px #00ffff,
+        0 0 70px #ffee00;
+}
+
+/* 반짝이 효과 베이스 */
+.floating-nav::before,
+.floating-nav::after {
+    content: "✨";
+    position: absolute;
+    font-size: 30px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.floating-nav:hover::before {
+    left: -30px;
+    top: -20px;
+    opacity: 1;
+    animation: sparkleLeft 0.8s infinite;
+}
+
+.floating-nav:hover::after {
+    right: -30px;
+    bottom: -20px;
+    opacity: 1;
+    animation: sparkleRight 0.8s infinite;
+}
+
+.floating-nav a {
+    text-decoration: none;
+}
+
+/* [수정] 네비게이션 글자에 영문 레트로 픽셀 폰트 강제 적용 */
+.floating-nav h3 {
+    font-family: 'Press Start 2P', cursive, sans-serif !important;
+    font-size: 20px;
+    color: #222;
+    transition: 0.2s;
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* 메뉴 개별 호버 무지개 & 흔들림 효과 */
+.floating-nav a:hover h3 {
+    animation: 
+        rainbowCrazy 0.12s infinite,
+        jumpCrazy 0.35s infinite;
+}
+
+/* 네비게이션 애니메이션 키프레임 */
+@keyframes navBounce {
+    0% { transform: translateX(-50%) translateY(0px) scale(1); }
+    30% { transform: translateX(-50%) translateY(-18px) scale(1.08); }
+    60% { transform: translateX(-50%) translateY(6px) scale(0.96); }
+    100% { transform: translateX(-50%) translateY(0px) scale(1); }
+}
+
+@keyframes sparkleLeft {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+    50% { transform: translateY(-12px) rotate(20deg) scale(1.5); opacity: 1; }
+    100% { transform: translateY(-24px) rotate(-20deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes sparkleRight {
+    0% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0; }
+    50% { transform: translateY(12px) rotate(-20deg) scale(1.5); opacity: 1; }
+    100% { transform: translateY(24px) rotate(20deg) scale(0.8); opacity: 0; }
+}
+
+@keyframes rainbowCrazy {
+    0% { color: #ff0000; text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000; }
+    16% { color: #ff8800; }
+    32% { color: #ffee00; }
+    48% { color: #00ff88; }
+    64% { color: #0088ff; }
+    80% { color: #7a00ff; }
+    100% { color: #ff00cc; }
+}
+
+@keyframes jumpCrazy {
+    0% { transform: translateY(0px) scale(1) rotate(0deg); }
+    20% { transform: translateY(-18px) scale(1.2) rotate(-8deg); }
+    40% { transform: translateY(8px) scale(0.9) rotate(8deg); }
+    60% { transform: translateY(-14px) scale(1.15) rotate(-6deg); }
+    80% { transform: translateY(5px) scale(0.95) rotate(6deg); }
+    100% { transform: translateY(0px) scale(1) rotate(0deg); }
+}
+
+/* FIRST SECTION - LEFT */
+.left {
+    width: 50%;
+    background: #00ff4c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 60px;
+    box-sizing: border-box;
+}
+
+/* FIRST SECTION - RIGHT */
+.right {
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.bigimg img {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+}
+
+.phrase {
+    width: 100%;
+    max-width: 700px;
+}
+
+.phrase h1 {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 85px;
+    line-height: 0.9;
+    margin-bottom: 40px;
+}
+
+.phrase h2 {
+    margin: 0;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 40px;
+    line-height: 1.2;
+    margin-bottom: 70px;
+}
+
+.phrase p {
+    margin: 0;
+    font-family: "Orbit", sans-serif;
+    font-size: 1.3em;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+.kor {
+    font-family: "Orbit", sans-serif;
+    font-size: 24px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+/* =========================
+   FACE GRID
+========================= */
+.love-section {
+    width: 100%;
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 30px;
+    box-sizing: border-box;
+}
+
+.section-title-container {
+    width: 100%;
+    max-width: 1300px;
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-title {
+    color: #ffffff;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 24px;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+.face-grid {
+    width: 100%;
+    max-width: 1300px;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 35px 30px;
+    justify-items: center;
+}
+
+.face {
+    width: 100%;
+    max-width: 95px;
+    display: block;
+}
+
+.special-face {
+    display: flex;
+    transition: .3s;
+}
+
+.special-face:hover {
+    transform: scale(1.35);
+    z-index: 10;
+}
+
+.special-face:hover .face {
+    filter: drop-shadow(0 0 15px #00ff00);
+}
+
+/* =========================
+   LINKS
+========================= */
+#idol {
+    width: 100%;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 150px 20px;
+    box-sizing: border-box;
+}
+
+#idol h4 {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 24px;
+    margin-bottom: 100px;
+    text-align: center;
+}
+
+.idol-link {
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    justify-content: center;
+    margin-bottom: 250px;   
+    box-sizing: border-box;
+}
+
+.idol-link:last-child {
+    margin-bottom: 0;
+}
+
+.link-img-top, 
+.link-img-bottom {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.idol-link a {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 12px;
+    color: #000;
+    text-decoration: none;
+    transition: .3s;
+    text-align: center;
+    display: block;
+    margin: 40px 0;
+    word-break: break-all;
+}
+
+.idol-link a:hover {
+    opacity: .5;
+}
+
+/* =========================
+   LOVE PAGE
+========================= */
+.love-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 120px 30px;
+    box-sizing: border-box;
+}
+
+.love-container {
+    width: 100%;
+    max-width: 1000px;
+    text-align: center;
+}
+
+.love-title {
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    font-size: 52px;
+    line-height: 1.4;
+    margin-bottom: 100px;
+}
+
+.love-text {
+    color: #d9d9d9;
+    font-family: "Orbit", sans-serif;
+    font-size: 22px;
+    line-height: 2.6;
+    word-break: keep-all;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.back-to-top-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 80px;
+}
+
+.back-to-top {
+    display: inline-block;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.up-face {
+    width: 100%;
+    max-width: 95px;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.back-to-top:hover {
+    transform: scale(1.35);
+}
+
+.back-to-top:hover .up-face {
+    filter: drop-shadow(0 0 15px #00ff00);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: #ffffff;
+    color: #000000;
+    text-align: center;
+    padding: 40px 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 10px;
+    line-height: 2;
+}
+
+/* =========================
+   TABLET (1200px)
+========================= */
+@media screen and (max-width:1200px){
+    .bigbox {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+    }
+
+    .phrase h1 {
+        font-size: 70px;
+    }
+
+    .kor {
+        font-size: 22px;
+    }
+
+    .section-title {
+        font-size: 18px;
+    }
+
+    .section-title-container {
+        margin-bottom: 50px;
+    }
+
+    .face-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .love-title {
+        font-size: 36px;
+    }
+
+    .love-text {
+        font-size: 18px;
+    }
+    
+    #idol {
+        padding: 100px 20px;
+    }
+    
+    .idol-link {
+        margin-bottom: 150px;
+    }
+}
+
+/* =========================
+   MOBILE (768px)
+========================= */
+@media screen and (max-width:768px){
+    .floating-nav {
+        padding: 12px 24px;
+        gap: 14px;
+    }
+    
+    .floating-nav h3 {
+        font-size: 12px;
+    }
+
+    .left {
+        padding: 60px 25px;
+    }
+
+    .right {
+        padding: 25px;
+    }
+
+    .phrase h1 {
+        font-size: 46px;
+    }
+
+    .kor {
+        font-size: 18px;
+        line-height: 1.9;
+    }
+
+    .section-title {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .section-title-container {
+        margin-bottom: 35px;
+    }
+
+    .face-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px 14px;
+    }
+
+    .face {
+        max-width: 60px;
+    }
+
+    .love-title {
+        font-size: 24px;
+        margin-bottom: 40px;
+    }
+
+    .love-text {
+        font-size: 14px;
+        line-height: 2.2;
+    }
+
+    .back-to-top-container {
+        margin-top: 50px;
+    }
+
+    .up-face {
+        max-width: 60px;
+    }
+
+    .idol-link {
+        margin-bottom: 100px;
+    }
+
+    .idol-link a {
+        font-size: 8px;
+        line-height: 2;
+        margin: 25px 0;
+    }
+
+    footer {
+        font-size: 8px;
+    }
+}
